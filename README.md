@@ -12,7 +12,7 @@ Public implementation companions for the case studies in [Tran Chi Hieu's portfo
 
 - **Context:** Google Advanced Data Analytics capstone simulation using a synthetic TikTok dataset; not a client engagement or production deployment.
 - **Dataset:** 19,382 published-video records and 12 fields; 19,084 labeled rows split between 9,608 claims and 9,476 opinions.
-- **EDA:** Missingness across seven fields, near-balanced labels, right-skewed engagement, and an approximately 101× claim/opinion median-view gap informed feature preparation and model interpretation.
+- **EDA:** Missingness across seven fields, near-balanced labels, right-skewed engagement with retained viral-content tails, account-status segmentation, and an approximately 101× claim/opinion median-view gap informed feature preparation and model interpretation.
 - **Model selection:** Random Forest was selected over XGBoost using claim recall as the prioritization metric.
 - **Holdout result:** 0.995 claim recall and five errors on a 3,817-record test set.
 - **Interpretation:** Engagement features dominated the predictive signal, so production use would require temporal validation, drift monitoring, and human review.
