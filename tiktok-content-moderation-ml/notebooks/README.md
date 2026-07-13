@@ -1,5 +1,5 @@
 # Notebooks
 
-This folder is reserved for a sanitized, reproducible notebook export.
+`tiktok_moderation_ml.ipynb` is a sanitized, reproducible notebook assembled from the Notion coursework code blocks. It removes course prompts, private links, environment-specific paths, and executed outputs.
 
-Before adding it, remove course prompts, private links, tokens, environment-specific paths, and any non-redistributable data. The notebook should load the source CSV from `../data/raw/tiktok_dataset.csv` and document its expected schema.
+It expects the authorized source CSV at `../data/raw/tiktok_dataset.csv` and intentionally does not include that file.
