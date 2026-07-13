@@ -27,6 +27,14 @@ The raw CSV is not committed. See [data/README.md](./data/README.md) for the dat
 4. Tune and compare Random Forest and XGBoost.
 5. Select the champion by recall for the claim class, then evaluate it once on the test holdout.
 
+## EDA findings
+
+- **Data quality:** Missing values appeared across seven fields; 299 rows without a claim-status label were excluded from supervised evaluation.
+- **Target coverage:** The labeled subset was close to balanced at 50.3% claims and 49.7% opinions, so class rebalancing was not the primary modeling lever.
+- **Distribution shape:** Views, likes, and comments were right-skewed. Opinion engagement clustered below 1,000, while claim videos occupied a much higher range.
+- **Engagement gap:** Claims averaged 501,029 views (median 501,555); opinions averaged 4,956 views (median 4,953). Both statistics indicate an approximately 101× gap, not only a handful of viral claim videos.
+- **Modeling implication:** The audit combined transcript, duration, account-status, and behavioral features. The unusually strong engagement separation also became a key deployment caveat.
+
 ## Results
 
 | Evidence | Result |
