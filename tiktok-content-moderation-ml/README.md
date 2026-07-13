@@ -15,23 +15,25 @@ The coursework dataset contains 19,382 synthetic published-video records and 12 
 - 19,084 labeled records
 - 9,608 claims (50.3%)
 - 9,476 opinions (49.7%)
-- 299 records without a claim-status label
+- 298 records without a claim-status label
 
 The synthetic dataset is committed at [`data/tiktok_dataset.csv`](./data/tiktok_dataset.csv) so the notebook can run without a separate download step.
 
 ## Approach
 
-1. Audit missingness, target balance, and engagement distributions.
-2. Compare claim and opinion engagement patterns during EDA.
-3. Prepare features and use a 60/20/20 train-validation-test split.
-4. Tune and compare Random Forest and XGBoost.
-5. Select the champion by recall for the claim class, then evaluate it once on the test holdout.
+1. Audit missingness, target balance, distributions, outliers, and account-status segments.
+2. Compare claim and opinion engagement patterns with view/like scatterplots.
+3. Prepare structured and transcript n-gram features, then use a 60/20/20 train-validation-test split.
+4. Tune Random Forest and XGBoost with five-fold cross-validation.
+5. Select the champion by recall for the claim class, then evaluate it once on the untouched test holdout.
 
 ## EDA findings
 
-- **Data quality:** Missing values appeared across seven fields; 299 rows without a claim-status label were excluded from supervised evaluation.
+- **Data quality:** Missing values appeared across seven fields; 298 rows without a claim-status label were excluded from supervised evaluation.
 - **Target coverage:** The labeled subset was close to balanced at 50.3% claims and 49.7% opinions, so class rebalancing was not the primary modeling lever.
 - **Distribution shape:** Views, likes, and comments were right-skewed. Opinion engagement clustered below 1,000, while claim videos occupied a much higher range.
+- **Outliers:** IQR checks found 2,343 high-view, 3,468 high-like, 3,732 high-share, 3,733 high-download, and 3,882 high-comment records; these viral-content tails were retained.
+- **Segmentation:** Verified users were fewer but more likely to post opinions; claim authors were more often under review or banned.
 - **Engagement gap:** Claims averaged 501,029 views (median 501,555); opinions averaged 4,956 views (median 4,953). Both statistics indicate an approximately 101× gap, not only a handful of viral claim videos.
 - **Modeling implication:** The audit combined transcript, duration, account-status, and behavioral features. The unusually strong engagement separation also became a key deployment caveat.
 
