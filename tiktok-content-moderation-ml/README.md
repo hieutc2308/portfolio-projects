@@ -1,0 +1,72 @@
+# TikTok Content Moderation ML
+
+> Google Advanced Data Analytics capstone simulation using a synthetic TikTok dataset. This is not a production deployment or direct client engagement with TikTok.
+
+## Objective
+
+Explore whether a classifier can distinguish videos that present a **claim** from videos that present an **opinion**, helping a moderation team prioritize reports for human review.
+
+This model does **not** determine whether content is true, harmful, or in violation of platform policy. Human moderation remains the decision-maker.
+
+## Dataset
+
+The coursework dataset contains 19,383 synthetic published-video records and 12 fields, including claim status, transcription text, author status, video duration, and engagement counts.
+
+- 19,084 labeled records
+- 9,608 claims (50.3%)
+- 9,476 opinions (49.7%)
+- 299 records without a claim-status label
+
+The raw CSV is not committed. See [data/README.md](./data/README.md) for the data policy.
+
+## Approach
+
+1. Audit missingness, target balance, and engagement distributions.
+2. Compare claim and opinion engagement patterns during EDA.
+3. Prepare features and use a 60/20/20 train-validation-test split.
+4. Tune and compare Random Forest and XGBoost.
+5. Select the champion by recall for the claim class, then evaluate it once on the test holdout.
+
+## Results
+
+| Evidence | Result |
+| --- | --- |
+| Champion model | Random Forest |
+| Claim recall | 0.995 |
+| Test holdout | 3,817 records |
+| Test errors | 5 |
+| Highest-ranked signals | Views, likes, shares, downloads, comments |
+
+Random Forest test confusion matrix:
+
+| Actual / predicted | Opinion | Claim |
+| --- | ---: | ---: |
+| Opinion | 1,926 | 2 |
+| Claim | 3 | 1,886 |
+
+## Limitations
+
+- The dataset is synthetic; the observed engagement separation is unlikely to transfer directly to production.
+- Engagement may be unstable or unavailable when a report first arrives.
+- Claim status is not the same as misinformation or policy violation.
+- A real deployment would require temporal holdouts, drift monitoring, false-negative monitoring, report-history features, and human-in-the-loop controls.
+
+## Repository layout
+
+```text
+tiktok-content-moderation-ml/
+├── data/           # Data access and handling policy
+├── notebooks/      # Sanitized reproducible notebooks when available
+├── requirements.txt
+└── README.md
+```
+
+## Local setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+The initial public release intentionally includes documentation and the reproducibility scaffold only. A sanitized notebook can be added under `notebooks/` once the source data access and redistribution path are documented.
