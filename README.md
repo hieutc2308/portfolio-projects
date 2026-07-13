@@ -6,12 +6,12 @@ Public implementation companions for the case studies in [Tran Chi Hieu's portfo
 
 | Project | What it demonstrates | Public artifacts |
 | --- | --- | --- |
-| [TikTok Content Moderation ML](./tiktok-content-moderation-ml) | EDA, feature preparation, Random Forest/XGBoost comparison, holdout evaluation, and responsible ML interpretation for claim-prioritization coursework | Sanitized notebook, dependency list, dataset handling policy |
+| [TikTok Content Moderation ML](./tiktok-content-moderation-ml) | EDA, feature preparation, Random Forest/XGBoost comparison, holdout evaluation, and responsible ML interpretation for claim-prioritization coursework | Sanitized notebook, synthetic CSV dataset, dependency list |
 
 ## TikTok Content Moderation ML at a glance
 
 - **Context:** Google Advanced Data Analytics capstone simulation using a synthetic TikTok dataset; not a client engagement or production deployment.
-- **Dataset:** 19,383 published-video records and 12 fields; 19,084 labeled rows split between 9,608 claims and 9,476 opinions.
+- **Dataset:** 19,382 published-video records and 12 fields; 19,084 labeled rows split between 9,608 claims and 9,476 opinions.
 - **EDA:** Missingness across seven fields, near-balanced labels, right-skewed engagement, and an approximately 101× claim/opinion median-view gap informed feature preparation and model interpretation.
 - **Model selection:** Random Forest was selected over XGBoost using claim recall as the prioritization metric.
 - **Holdout result:** 0.995 claim recall and five errors on a 3,817-record test set.

@@ -10,14 +10,14 @@ This model does **not** determine whether content is true, harmful, or in violat
 
 ## Dataset
 
-The coursework dataset contains 19,383 synthetic published-video records and 12 fields, including claim status, transcription text, author status, video duration, and engagement counts.
+The coursework dataset contains 19,382 synthetic published-video records and 12 fields, including claim status, transcription text, author status, video duration, and engagement counts.
 
 - 19,084 labeled records
 - 9,608 claims (50.3%)
 - 9,476 opinions (49.7%)
 - 299 records without a claim-status label
 
-The raw CSV is not committed. See [data/README.md](./data/README.md) for the data policy.
+The synthetic dataset is committed at [`data/tiktok_dataset.csv`](./data/tiktok_dataset.csv) so the notebook can run without a separate download step.
 
 ## Approach
 
@@ -63,8 +63,8 @@ Random Forest test confusion matrix:
 
 ```text
 tiktok-content-moderation-ml/
-├── data/           # Data access and handling policy
-├── notebooks/      # Sanitized reproducible notebooks when available
+├── data/           # Synthetic CSV dataset
+├── notebooks/      # Sanitized reproducible notebook
 ├── requirements.txt
 └── README.md
 ```
@@ -77,4 +77,4 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The initial public release intentionally includes documentation and the reproducibility scaffold only. A sanitized notebook can be added under `notebooks/` once the source data access and redistribution path are documented.
+The notebook is a sanitized implementation assembled from the original Notion code cells. It removes course prompts, private links, environment-specific paths, and executed outputs while preserving the EDA and modeling workflow.
